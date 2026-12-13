@@ -1,8 +1,8 @@
 """Arm B/C/D - Byte Latent Transformer: dynamic patching + hierarchical local encoder /
 latent transformer / local decoder (Pagnoni et al., 2024, facebookresearch/blt).
-Scoped-down reference implementation for the small-scale ablation in plans/PLAN.md
+Scoped-down reference implementation for the small-scale ablation in docs/plans/PLAN.md
 question 1.3 - NOT the paper's full training codebase, but with two of its
-simplifications now made optional (see phases/phase-2-small-train.md for why):
+simplifications now made optional (see docs/phases/phase-2-small-train.md for why):
 
 - `boundary_mode`: "entropy" (Arm B/C - a small frozen byte LM's next-byte entropy
   decides patch boundaries) or "bpe_guided" (Arm D - patch boundaries come from a real

@@ -234,7 +234,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-# BLT-on-Qwen env (Python 3.11 + transformers 5.x), see requirements-blt-qwen.txt
+# old per-testbed env, replaced by the uv-managed .venv
 .venv-qwen/
 .DS_Store
 

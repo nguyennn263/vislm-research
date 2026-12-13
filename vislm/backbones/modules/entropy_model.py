@@ -1,5 +1,5 @@
 """Small byte-level causal LM used only to score next-byte entropy for patching
-(Arm B/C, plans/PLAN.md question 1.3). Trained briefly then frozen, matching the BLT
+(Arm B/C, docs/plans/PLAN.md question 1.3). Trained briefly then frozen, matching the BLT
 paper's use of a separately-trained, frozen entropy model (Pagnoni et al., 2024)."""
 import torch
 import torch.nn as nn

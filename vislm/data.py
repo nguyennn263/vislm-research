@@ -1,6 +1,6 @@
 """Read prepared text shards (jsonl, one {"text": ...} per line) produced by
 setup/download_prepare_data.py. Shared across Pillar 1 arms so they train on the exact
-same bytes (required for the compute-matched comparison in plans/PLAN.md).
+same bytes (required for the compute-matched comparison in docs/plans/PLAN.md).
 """
 import glob
 import json

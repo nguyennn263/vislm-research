@@ -1,9 +1,9 @@
 """Config-driven trainer (see vislm/args.py). Supports architecture: transformer_standard
 (Arm A), blt_entropy_patching (Arm B), blt_entropy_patching_syllable_seeded (Arm C),
 blt_bpe_guided (Arm D - BPE-tokenizer-guided patch boundaries, byte vocab underneath).
-Logs to <run_dir>/metrics.jsonl per the runs/ convention in plans/PLAN.md.
+Logs to <run_dir>/metrics.jsonl per the runs/ convention in docs/plans/PLAN.md.
 
-    python -m vislm.train experiments/pillar1_patch_encoder/configs/1_3_arm_A_bpe.yaml
+    python -m vislm.train archive/experiments/pillar1_patch_encoder/configs/1_3_arm_A_bpe.yaml
     python -m vislm.train ...same... train.max_steps=2000 dataset_target_gb=5
 
 Resume an interrupted run (e.g. hit Kaggle's 12h session limit) with:

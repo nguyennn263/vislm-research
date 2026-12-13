@@ -216,4 +216,5 @@ def test_fixed_boundaries_replace_router_and_stay_causal():
         for p in (5, 30):
             y = x.clone()
             y[0, p + 1 :] = 32 + 4  # all spaces after p: different cut points after p
-            assert torch.allclose(model(y, boundary_mask=fixed(y)).logits[0, : p + 1], out.logits[0, : p + 1], atol=ATOL), p
+            got = model(y, boundary_mask=fixed(y)).logits[0, : p + 1]
+            assert torch.allclose(got, out.logits[0, : p + 1], atol=ATOL), p

@@ -209,5 +209,6 @@ def init_outer_weights(modules, n_residuals: int, initializer_range: float = 0.0
     for module in modules:
         for name, m in module.named_modules():
             if isinstance(m, nn.Linear) and not getattr(m.weight, "_no_reinit", False):
-                std = initializer_range / n_residuals ** 0.5 if ("out_proj" in name or "fc2" in name) else initializer_range
+                residual_out = "out_proj" in name or "fc2" in name
+                std = initializer_range / n_residuals ** 0.5 if residual_out else initializer_range
                 nn.init.normal_(m.weight, mean=0.0, std=std)

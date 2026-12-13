@@ -1,4 +1,4 @@
-"""Compute-matching helper for Pillar 1 question 1.3 (plans/PLAN.md). Uses the
+"""Compute-matching helper for Pillar 1 question 1.3 (docs/plans/PLAN.md). Uses the
 ~6-FLOPs-per-parameter-per-token heuristic (Kaplan et al. 2020, "Scaling Laws for
 Neural Language Models") as a CONSISTENT, comparable estimate across arms - not an
 exact FLOP count. Good enough to size Arm B/C to roughly match Arm A's compute before

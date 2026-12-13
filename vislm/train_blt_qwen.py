@@ -19,7 +19,7 @@ resume_from=<run_dir>/checkpoints/latest.pt.
 Several GPUs: torchrun --nproc_per_node=N -m vislm.train_blt_qwen ... (DDP). Rank r runs
 micro-batches r, r+N, ... of each step, so a step sees the same batches and gradient as on one
 GPU; rank 0 alone evaluates, logs and saves.
-Writes <run_dir>/config.yaml and <run_dir>/metrics.jsonl (runs/ convention, plans/PLAN.md).
+Writes <run_dir>/config.yaml and <run_dir>/metrics.jsonl (runs/ convention, docs/plans/PLAN.md).
 """
 import contextlib
 import copy
@@ -40,8 +40,14 @@ from vislm.backbones.models.hnet_qwen import HNetQwen, HNetQwenConfig
 from vislm.backbones.modules.blt_layers import PAD_ID, ByteEntropyLM
 from vislm.backbones.modules.blt_patcher import EntropyPatcher, whitespace_patch_lengths
 from vislm.backbones.modules.hnet_layers import boundary_bce, boundary_mask_from_lengths, embedding_match_loss
-from vislm.byte_data import (load_byte_stream, load_teacher_streams, split_stream, train_aux_batch,
-                             train_batch, val_batches)
+from vislm.byte_data import (
+    load_byte_stream,
+    load_teacher_streams,
+    split_stream,
+    train_aux_batch,
+    train_batch,
+    val_batches,
+)
 from vislm.eval_bpb import blt_doc_bpb, hnet_doc_bpb, val_documents
 from vislm.lr_schedule import get_lr, get_lr_wsd
 

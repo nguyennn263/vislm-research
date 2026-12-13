@@ -1,5 +1,5 @@
 """Load a trained checkpoint and generate text - the direct way to see what a model's
-loss/bits-per-byte number actually means (see phases/phase-2-small-train.md).
+loss/bits-per-byte number actually means (see docs/phases/phase-2-small-train.md).
 
     python -m vislm.generate <config> <checkpoint.pt> "Hôm nay trời"
 """
@@ -8,8 +8,6 @@ import sys
 import torch
 import yaml
 
-from vislm.backbones.models.blt_lm import BLTLanguageModel
-from vislm.backbones.models.transformer_lm import TransformerLM
 from vislm.train import build_model, load_tokenizer
 
 

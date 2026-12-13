@@ -1,4 +1,4 @@
-"""Ways to group bytes into variable-length patches for Arm B/C/D (plans/PLAN.md
+"""Ways to group bytes into variable-length patches for Arm B/C/D (docs/plans/PLAN.md
 question 1.3)."""
 import torch
 
@@ -23,7 +23,7 @@ def entropy_to_patch_lengths(entropy: torch.Tensor, threshold: float, max_patch_
 
 def bpe_guided_patch_lengths(byte_ids_1d: torch.Tensor, bpe_tokenizer, max_patch_len: int):
     """Patch boundaries taken from a real BPE tokenizer's token spans, instead of a
-    learned entropy model - "Arm D" idea (see phases/phase-2-small-train.md): borrow
+    learned entropy model - "Arm D" idea (see docs/phases/phase-2-small-train.md): borrow
     BPE's proven chunking without paying for its large vocab/embedding table (still
     byte-level vocab=256 underneath). Decodes the byte window to text (best-effort;
     a window edge can land mid-UTF8-character, dropped via errors="ignore" - a minor,
