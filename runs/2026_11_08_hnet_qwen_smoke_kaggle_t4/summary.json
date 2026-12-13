@@ -1,0 +1,224 @@
+{
+ "versions": [
+  "2.11.0+cu130",
+  "5.20.2",
+  "True"
+ ],
+ "commands": {
+  "pip_transformers": {
+   "rc": 0,
+   "seconds": 3.2
+  },
+  "pip_fla": {
+   "rc": 0,
+   "seconds": 2.7
+  },
+  "fla_check": {
+   "rc": 0,
+   "seconds": 266.5
+  },
+  "data": {
+   "rc": 0,
+   "seconds": 5.3
+  },
+  "pytest": {
+   "rc": 0,
+   "seconds": 218.0
+  },
+  "hnet_fp16": {
+   "rc": 0,
+   "seconds": 511.9
+  },
+  "hnet_fp16_resume": {
+   "rc": 0,
+   "seconds": 80.8
+  },
+  "hnet_fp32": {
+   "rc": 0,
+   "seconds": 473.4
+  },
+  "hnet_bce": {
+   "rc": 1,
+   "seconds": 47.1,
+   "tail": [
+    "                                  ~~~~~~~~~^^^^^^^^^^^^^^",
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/train_blt_qwen.py\", line 290, in step_loss",
+    "    bce = boundary_bce(route, starts)",
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/backbones/modules/hnet_layers.py\", line 149, in boundary_bce",
+    "    return F.binary_cross_entropy(p, token_starts.float())",
+    "           ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/usr/local/lib/python3.13/dist-packages/torch/nn/functional.py\", line 3574, in binary_cross_entropy",
+    "    return torch._C._nn.binary_cross_entropy(input, target, weight, reduction_enum)",
+    "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "RuntimeError: torch.nn.functional.binary_cross_entropy and torch.nn.BCELoss are unsafe to autocast.",
+    "Many models use a sigmoid layer right before the binary cross entropy layer.",
+    "In this case, combine the two layers using torch.nn.functional.binary_cross_entropy_with_logits",
+    "or torch.nn.BCEWithLogitsLoss.  binary_cross_entropy_with_logits and BCEWithLogits are",
+    "safe to autocast.",
+    "params 586,147,905 (trainable 586,147,905)"
+   ]
+  },
+  "hnet_ws": {
+   "rc": 0,
+   "seconds": 117.4
+  },
+  "probe_kaggle_t4": {
+   "rc": 0,
+   "seconds": 127.4
+  },
+  "probe_full_seq2048": {
+   "rc": 1,
+   "seconds": 32.1,
+   "tail": [
+    "  File \"/usr/local/lib/python3.13/dist-packages/transformers/integrations/hub_kernels.py\", line 1051, in wrapped",
+    "    return implementation(*args, **kwargs)",
+    "  File \"/usr/local/lib/python3.13/dist-packages/transformers/models/qwen3_5/modeling_qwen3_5.py\", line 266, in causal_conv1d_fn",
+    "    out = F.conv1d(",
+    "          ~~~~~~~~^",
+    "        hidden_states.to(weight.dtype),",
+    "        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "    ...<3 lines>...",
+    "        groups=hidden_size,",
+    "        ^^^^^^^^^^^^^^^^^^^",
+    "    )[:, :, :seq_len]",
+    "    ^",
+    "torch.OutOfMemoryError: CUDA out of memory. Tried to allocate 96.00 MiB. GPU 0 has a total capacity of 14.56 GiB of which 82.81 MiB is free. Including non-PyTorch memory, this process has 14.48 GiB memory in use. Of the allocated memory 14.09 GiB is allocated by PyTorch, and 165.54 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)",
+    "params 586,147,905 (trainable 586,147,905)",
+    "step=0 loss=5.79 bpb=8.278 lr=0.0004 grad_norm=nan elapsed_s=9.25 ratio_loss=1.746 mean_patch_bytes=2.09 peak_mem_gb=10.87"
+   ]
+  }
+ },
+ "runs": {
+  "hnet_bce": {
+   "task": "hnet_qwen",
+   "params": 586147905,
+   "trainable_params": 586147905,
+   "precision": "fp16",
+   "profile": "kaggle_smoke",
+   "device": "cuda",
+   "gpu": "Tesla T4",
+   "gpu_mem_gb": 15.6,
+   "n_gpus": 2,
+   "torch": "2.11.0+cu130"
+  },
+  "hnet_fp16": {
+   "task": "hnet_qwen",
+   "params": 586147905,
+   "trainable_params": 586147905,
+   "precision": "fp16",
+   "profile": "kaggle_smoke",
+   "device": "cuda",
+   "gpu": "Tesla T4",
+   "gpu_mem_gb": 15.6,
+   "n_gpus": 2,
+   "torch": "2.11.0+cu130",
+   "step": 40,
+   "val_loss": 2.1912355422973633,
+   "val_bpb": 3.1612846502920444,
+   "steps": 40,
+   "elapsed_s": 50.6,
+   "s_per_step": 5.061,
+   "first_bpb": 8.3,
+   "last_bpb": 2.815,
+   "n_steps": 40,
+   "peak_mem_gb": 11.92,
+   "mean_chunk_bytes": 2.345,
+   "last_ratio_loss": 1.6279935836791992,
+   "last_boundary_bce": null
+  },
+  "hnet_fp32": {
+   "task": "hnet_qwen",
+   "params": 586147905,
+   "trainable_params": 586147905,
+   "precision": "fp32",
+   "profile": "kaggle_smoke",
+   "device": "cuda",
+   "gpu": "Tesla T4",
+   "gpu_mem_gb": 15.6,
+   "n_gpus": 2,
+   "torch": "2.11.0+cu130",
+   "step": 30,
+   "val_loss": 2.135686606168747,
+   "val_bpb": 3.081144475612632,
+   "steps": 30,
+   "elapsed_s": 451.8,
+   "s_per_step": 15.06,
+   "first_bpb": 8.296,
+   "last_bpb": 2.838,
+   "n_steps": 30,
+   "peak_mem_gb": 12.35,
+   "mean_chunk_bytes": 2.722,
+   "last_ratio_loss": 1.4397226572036743,
+   "last_boundary_bce": null
+  },
+  "hnet_ws": {
+   "task": "hnet_qwen",
+   "params": 586147905,
+   "trainable_params": 586147905,
+   "precision": "fp16",
+   "profile": "kaggle_smoke",
+   "device": "cuda",
+   "gpu": "Tesla T4",
+   "gpu_mem_gb": 15.6,
+   "n_gpus": 2,
+   "torch": "2.11.0+cu130",
+   "step": 30,
+   "val_loss": 2.3003373742103577,
+   "val_bpb": 3.3186853221448227,
+   "steps": 30,
+   "elapsed_s": 96.0,
+   "s_per_step": 3.2,
+   "first_bpb": 8.234,
+   "last_bpb": 3.068,
+   "n_steps": 30,
+   "peak_mem_gb": 11.71,
+   "mean_chunk_bytes": 5.729,
+   "last_ratio_loss": null,
+   "last_boundary_bce": null
+  },
+  "probe_full_seq2048": {
+   "task": "hnet_qwen",
+   "params": 586147905,
+   "trainable_params": 586147905,
+   "precision": "fp16",
+   "profile": "kaggle_t4",
+   "device": "cuda",
+   "gpu": "Tesla T4",
+   "gpu_mem_gb": 15.6,
+   "n_gpus": 2,
+   "torch": "2.11.0+cu130",
+   "first_bpb": 8.278,
+   "last_bpb": 8.278,
+   "n_steps": 1,
+   "peak_mem_gb": 10.87,
+   "mean_chunk_bytes": 2.09,
+   "last_ratio_loss": 1.7459267377853394,
+   "last_boundary_bce": null
+  },
+  "probe_kaggle_t4": {
+   "task": "hnet_qwen",
+   "params": 586147905,
+   "trainable_params": 88034561,
+   "precision": "fp16",
+   "profile": "kaggle_t4",
+   "device": "cuda",
+   "gpu": "Tesla T4",
+   "gpu_mem_gb": 15.6,
+   "n_gpus": 2,
+   "torch": "2.11.0+cu130",
+   "step": 10,
+   "val_loss": 5.500484228134155,
+   "val_bpb": 7.935521318417104,
+   "steps": 10,
+   "elapsed_s": 105.7,
+   "s_per_step": 10.575,
+   "first_bpb": 8.278,
+   "last_bpb": 8.056,
+   "n_steps": 10,
+   "peak_mem_gb": 10.58,
+   "mean_chunk_bytes": 2.644,
+   "last_ratio_loss": 1.4994829893112183,
+   "last_boundary_bce": null
+  }
+ }
+}

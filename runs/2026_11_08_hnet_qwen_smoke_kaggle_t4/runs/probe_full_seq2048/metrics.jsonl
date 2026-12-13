@@ -1,0 +1,2 @@
+{"event": "start", "task": "hnet_qwen", "params": 586147905, "trainable_params": 586147905, "precision": "fp16", "profile": "kaggle_t4", "device": "cuda", "gpu": "Tesla T4", "gpu_mem_gb": 15.6, "n_gpus": 2, "torch": "2.11.0+cu130"}
+{"step": 0, "loss": 5.79012393951416, "bpb": 8.27781804446405, "lr": 0.0004, "grad_norm": NaN, "elapsed_s": 9.25, "ratio_loss": 1.7459267377853394, "mean_patch_bytes": 2.09, "peak_mem_gb": 10.87}

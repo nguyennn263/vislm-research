@@ -1,0 +1,16 @@
+{"event": "start", "task": "hnet_qwen", "params": 859214400, "trainable_params": 106821376, "precision": "fp16", "profile": "rtx_smoke", "device": "cuda", "gpu": "Tesla T4", "gpu_mem_gb": 15.6, "n_gpus": 1, "torch": "2.10.0+cu130"}
+{"step": 0, "loss": 5.6998655796051025, "bpb": 8.222527857986119, "lr": 0.0004, "grad_norm": NaN, "elapsed_s": 1295.24, "embed_l2": 0.022176556289196014, "mean_patch_bytes": 5.902, "peak_mem_gb": 5.14}
+{"step": 1, "loss": 5.7052903175354, "bpb": 8.230356680236044, "lr": 0.0004, "grad_norm": NaN, "elapsed_s": 1313.18, "embed_l2": 0.02209082862827927, "mean_patch_bytes": 5.851, "peak_mem_gb": 5.97}
+{"step": 2, "loss": 5.710545390844345, "bpb": 8.237937288525112, "lr": 0.0004, "grad_norm": NaN, "elapsed_s": 1331.01, "embed_l2": 0.022116789827123284, "mean_patch_bytes": 6.077, "peak_mem_gb": 5.97}
+{"step": 3, "loss": 5.700163304805756, "bpb": 8.222958631530867, "lr": 0.0004, "grad_norm": 17.480995178222656, "elapsed_s": 1348.95, "embed_l2": 0.02213712700176984, "mean_patch_bytes": 6.05, "peak_mem_gb": 5.98}
+{"step": 4, "loss": 5.948018550872803, "bpb": 8.578823928817634, "lr": 0.0004, "grad_norm": 33.08271789550781, "elapsed_s": 1366.98, "embed_l2": 0.08154668984934688, "mean_patch_bytes": 6.05, "peak_mem_gb": 5.98}
+{"step": 5, "loss": 5.2984757125377655, "bpb": 7.639263746066853, "lr": 0.0004, "grad_norm": 10.66118335723877, "elapsed_s": 1385.22, "embed_l2": 0.16707919165492058, "mean_patch_bytes": 6.159, "peak_mem_gb": 6.02}
+{"step": 6, "loss": 5.032778471708298, "bpb": 7.25290497887753, "lr": 0.0004, "grad_norm": 24.668045043945312, "elapsed_s": 1403.35, "embed_l2": 0.2723893327638507, "mean_patch_bytes": 5.98, "peak_mem_gb": 6.02}
+{"step": 7, "loss": 5.014795035123825, "bpb": 7.222899208777158, "lr": 0.0004, "grad_norm": 13.64091682434082, "elapsed_s": 1421.41, "embed_l2": 0.4131414256989956, "mean_patch_bytes": 5.761, "peak_mem_gb": 6.02}
+{"step": 8, "loss": 4.439902126789093, "bpb": 6.388183390615001, "lr": 0.0004, "grad_norm": 6.996273517608643, "elapsed_s": 1439.41, "embed_l2": 0.5975435748696327, "mean_patch_bytes": 5.818, "peak_mem_gb": 6.02}
+{"step": 9, "loss": 3.6638723015785217, "bpb": 5.263487216374267, "lr": 0.0004, "grad_norm": 3.2913999557495117, "elapsed_s": 1457.3, "embed_l2": 0.7750493995845318, "mean_patch_bytes": 5.877, "peak_mem_gb": 6.02}
+{"step": 10, "loss": 4.166884541511536, "bpb": 5.983534483484732, "lr": 0.0004, "grad_norm": 16.81697654724121, "elapsed_s": 1475.3, "embed_l2": 0.9707233384251595, "mean_patch_bytes": 5.945, "peak_mem_gb": 6.02}
+{"step": 11, "loss": 3.762938767671585, "bpb": 5.396027925031815, "lr": 0.00011715728752538098, "grad_norm": 6.349389553070068, "elapsed_s": 1493.43, "embed_l2": 1.1348612681031227, "mean_patch_bytes": 5.868, "peak_mem_gb": 6.02}
+{"event": "final_eval", "step": 12, "val_loss": 3.5841366052627563, "val_bpb": 5.170816106281183}
+{"event": "final_doc_eval", "step": 12, "bpb": 5.189089143421544, "nats": 188681.06604003906, "bytes": 52458, "docs": 20, "bytes_per_chunk": 5.920767494356659}
+{"event": "done", "steps": 12, "elapsed_s": 1505.8, "s_per_step": 125.486}

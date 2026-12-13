@@ -1,0 +1,58 @@
+{
+ "sessions": [
+  {
+   "acct": 1,
+   "owner": "nguyennn263",
+   "state": "COMPLETE",
+   "pushed": "2026-11-11 01:28",
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/HF/session_0",
+   "ended": "2026-11-11 09:39"
+  },
+  {
+   "acct": 7,
+   "owner": "lelynhan",
+   "state": "COMPLETE",
+   "pushed": "2026-11-12 23:17",
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/HF/session_1",
+   "ended": "2026-11-13 10:46"
+  },
+  {
+   "acct": 11,
+   "owner": "avanrager",
+   "state": "COMPLETE",
+   "pushed": "2026-11-13 10:56",
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/HF/session_2",
+   "ended": "2026-11-15 23:24"
+  },
+  {
+   "acct": 3,
+   "owner": "nguyennn2603",
+   "state": "COMPLETE",
+   "pushed": "2026-11-15 23:27",
+   "from_step": 3272,
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/HF/session_3",
+   "ended": "2026-11-16 12:53"
+  },
+  {
+   "acct": 6,
+   "owner": "tinquc220300nguyn",
+   "state": "COMPLETE",
+   "pushed": "2026-11-16 13:03",
+   "from_step": 6578,
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/HF/session_4",
+   "ended": "2026-11-21 15:07"
+  },
+  {
+   "acct": 9,
+   "owner": "chalicetrncthnh",
+   "state": "COMPLETE",
+   "pushed": "2026-11-21 15:27",
+   "from_step": 9894,
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/HF/session_5",
+   "ended": "2026-11-21 18:38"
+  }
+ ],
+ "skipped": [
+  4
+ ]
+}

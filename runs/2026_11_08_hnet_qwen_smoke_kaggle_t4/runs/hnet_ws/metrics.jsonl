@@ -1,0 +1,38 @@
+{"event": "start", "task": "hnet_qwen", "params": 586147905, "trainable_params": 586147905, "precision": "fp16", "profile": "kaggle_smoke", "device": "cuda", "gpu": "Tesla T4", "gpu_mem_gb": 15.6, "n_gpus": 2, "torch": "2.11.0+cu130"}
+{"step": 0, "loss": 5.70751428604126, "bpb": 8.234202556274639, "lr": 8e-05, "grad_norm": NaN, "elapsed_s": 4.43, "mean_patch_bytes": 5.851, "peak_mem_gb": 9.39}
+{"step": 1, "loss": 5.714822292327881, "bpb": 8.244745780703132, "lr": 0.00016, "grad_norm": NaN, "elapsed_s": 6.36, "mean_patch_bytes": 5.997, "peak_mem_gb": 11.68}
+{"step": 2, "loss": 5.705895900726318, "bpb": 8.231867719806525, "lr": 0.00024, "grad_norm": NaN, "elapsed_s": 8.29, "mean_patch_bytes": 5.894, "peak_mem_gb": 11.68}
+{"step": 3, "loss": 5.68559455871582, "bpb": 8.20257907436459, "lr": 0.00032, "grad_norm": NaN, "elapsed_s": 10.23, "mean_patch_bytes": 6.006, "peak_mem_gb": 11.68}
+{"step": 4, "loss": 5.692638397216797, "bpb": 8.21274118523877, "lr": 0.0004, "grad_norm": NaN, "elapsed_s": 12.33, "mean_patch_bytes": 5.911, "peak_mem_gb": 11.68}
+{"step": 5, "loss": 5.6725311279296875, "bpb": 8.183732527552438, "lr": 0.0004, "grad_norm": NaN, "elapsed_s": 14.29, "mean_patch_bytes": 5.86, "peak_mem_gb": 11.68}
+{"step": 6, "loss": 5.67108154296875, "bpb": 8.181641218517946, "lr": 0.00039858064623660605, "grad_norm": NaN, "elapsed_s": 16.25, "mean_patch_bytes": 5.971, "peak_mem_gb": 11.68}
+{"step": 7, "loss": 5.663580417633057, "bpb": 8.170819382195056, "lr": 0.00039434496900315363, "grad_norm": NaN, "elapsed_s": 18.21, "mean_patch_bytes": 5.971, "peak_mem_gb": 11.68}
+{"step": 8, "loss": 5.664217948913574, "bpb": 8.17173914541187, "lr": 0.0003873597674598853, "grad_norm": 84.69002532958984, "elapsed_s": 20.26, "mean_patch_bytes": 5.902, "peak_mem_gb": 11.68}
+{"step": 9, "loss": 4.316557884216309, "bpb": 6.227476653269025, "lr": 0.0003777352024078955, "grad_norm": 35.15513229370117, "elapsed_s": 22.32, "mean_patch_bytes": 5.753, "peak_mem_gb": 11.69}
+{"step": 10, "loss": 4.3670759201049805, "bpb": 6.300358773121062, "lr": 0.00036562305898749054, "grad_norm": 29.708826065063477, "elapsed_s": 24.38, "mean_patch_bytes": 5.936, "peak_mem_gb": 11.69}
+{"step": 11, "loss": 3.6666746139526367, "bpb": 5.289893282102923, "lr": 0.0003512143529358541, "grad_norm": 21.866531372070312, "elapsed_s": 26.45, "mean_patch_bytes": 5.902, "peak_mem_gb": 11.69}
+{"step": 12, "loss": 3.6683197021484375, "bpb": 5.29226664268483, "lr": 0.0003347363181547642, "grad_norm": 42.187477111816406, "elapsed_s": 28.52, "mean_patch_bytes": 5.835, "peak_mem_gb": 11.69}
+{"step": 13, "loss": 3.4716243743896484, "bpb": 5.008495268761196, "lr": 0.0003164488230962194, "grad_norm": 15.123867988586426, "elapsed_s": 30.58, "mean_patch_bytes": 6.032, "peak_mem_gb": 11.69}
+{"step": 14, "loss": 3.1466288566589355, "bpb": 4.5396258470199555, "lr": 0.0002966402724817131, "grad_norm": 12.391158103942871, "elapsed_s": 32.65, "mean_patch_bytes": 5.902, "peak_mem_gb": 11.69}
+{"eval_step": 14, "val_loss": 3.1041646599769592, "val_bpb": 4.478362961051535}
+{"event": "doc_eval", "step": 14, "bpb": 4.329721542473223, "nats": 156110.0018310547, "bytes": 52017, "docs": 20, "bytes_per_chunk": 5.931919261033185}
+{"step": 15, "loss": 2.996816635131836, "bpb": 4.32349249795825, "lr": 0.0002756230589874905, "grad_norm": 6.864974021911621, "elapsed_s": 45.8, "mean_patch_bytes": 5.81, "peak_mem_gb": 11.69}
+{"step": 16, "loss": 2.91361927986145, "bpb": 4.203464086094587, "lr": 0.0002537286366254305, "grad_norm": 6.503931999206543, "elapsed_s": 47.87, "mean_patch_bytes": 5.761, "peak_mem_gb": 11.69}
+{"step": 17, "loss": 2.893186330795288, "bpb": 4.1739855718060985, "lr": 0.00023130229351527644, "grad_norm": 5.887613773345947, "elapsed_s": 49.93, "mean_patch_bytes": 5.81, "peak_mem_gb": 11.69}
+{"step": 18, "loss": 2.700716972351074, "bpb": 3.8963109828555504, "lr": 0.00020869770648472363, "grad_norm": 4.270884037017822, "elapsed_s": 51.99, "mean_patch_bytes": 5.826, "peak_mem_gb": 11.69}
+{"step": 19, "loss": 2.5789389610290527, "bpb": 3.72062244983195, "lr": 0.00018627136337456954, "grad_norm": 4.704989910125732, "elapsed_s": 54.04, "mean_patch_bytes": 5.737, "peak_mem_gb": 11.69}
+{"step": 20, "loss": 2.4364919662475586, "bpb": 3.5151148768711526, "lr": 0.00016437694101250952, "grad_norm": 6.737987518310547, "elapsed_s": 56.08, "mean_patch_bytes": 6.068, "peak_mem_gb": 11.69}
+{"step": 21, "loss": 2.393458127975464, "bpb": 3.4530301718055836, "lr": 0.00014335972751828693, "grad_norm": 4.711329936981201, "elapsed_s": 58.12, "mean_patch_bytes": 5.919, "peak_mem_gb": 11.69}
+{"step": 22, "loss": 2.5215485095977783, "bpb": 3.637825530157672, "lr": 0.00012355117690378056, "grad_norm": 5.90830659866333, "elapsed_s": 60.16, "mean_patch_bytes": 5.997, "peak_mem_gb": 11.69}
+{"step": 23, "loss": 2.2848892211914062, "bpb": 3.2963983483934878, "lr": 0.00010526368184523586, "grad_norm": 5.797749042510986, "elapsed_s": 62.22, "mean_patch_bytes": 5.761, "peak_mem_gb": 11.69}
+{"step": 24, "loss": 2.4101734161376953, "bpb": 3.477145235144265, "lr": 8.878564706414596e-05, "grad_norm": 5.733374118804932, "elapsed_s": 64.26, "mean_patch_bytes": 5.86, "peak_mem_gb": 11.69}
+{"step": 25, "loss": 2.2296037673950195, "bpb": 3.2166382983681445, "lr": 7.43769410125095e-05, "grad_norm": 5.533867359161377, "elapsed_s": 66.28, "mean_patch_bytes": 6.006, "peak_mem_gb": 11.69}
+{"step": 26, "loss": 2.1859347820281982, "bpb": 3.1536372697387787, "lr": 6.22647975921046e-05, "grad_norm": 3.7221639156341553, "elapsed_s": 68.33, "mean_patch_bytes": 5.713, "peak_mem_gb": 11.69}
+{"step": 27, "loss": 2.220322370529175, "bpb": 3.203248073137268, "lr": 5.2640232540114766e-05, "grad_norm": 4.1168212890625, "elapsed_s": 70.35, "mean_patch_bytes": 5.962, "peak_mem_gb": 11.69}
+{"step": 28, "loss": 2.382817268371582, "bpb": 3.437678656424268, "lr": 4.565503099684641e-05, "grad_norm": 6.708911418914795, "elapsed_s": 72.55, "mean_patch_bytes": 5.697, "peak_mem_gb": 11.71}
+{"step": 29, "loss": 2.1263937950134277, "bpb": 3.067737783042935, "lr": 4.141935376339401e-05, "grad_norm": 4.350551605224609, "elapsed_s": 74.6, "mean_patch_bytes": 5.729, "peak_mem_gb": 11.71}
+{"eval_step": 29, "val_loss": 2.3003373742103577, "val_bpb": 3.3186853221448227}
+{"event": "doc_eval", "step": 29, "bpb": 3.116162350487753, "nats": 112354.59497070312, "bytes": 52017, "docs": 20, "bytes_per_chunk": 5.931919261033185}
+{"event": "final_eval", "step": 30, "val_loss": 2.3003373742103577, "val_bpb": 3.3186853221448227}
+{"event": "final_doc_eval", "step": 30, "bpb": 3.116162350487753, "nats": 112354.59497070312, "bytes": 52017, "docs": 20, "bytes_per_chunk": 5.931919261033185}
+{"event": "done", "steps": 30, "elapsed_s": 96.0, "s_per_step": 3.2}

@@ -1,0 +1,93 @@
+{
+ "versions": [
+  "2.10.0+cu130",
+  "5.20.2",
+  "2.3.2.post1",
+  "1.7.0"
+ ],
+ "commands": {
+  "pip_torch": {
+   "rc": 0,
+   "seconds": 89.0
+  },
+  "pip_rm_vision": {
+   "rc": 0,
+   "seconds": 1.3
+  },
+  "pip_transformers": {
+   "rc": 0,
+   "seconds": 1.7
+  },
+  "pip_fla": {
+   "rc": 0,
+   "seconds": 2.7
+  },
+  "pip_build_deps": {
+   "rc": 0,
+   "seconds": 1.5
+  },
+  "pip_mamba": {
+   "rc": 0,
+   "seconds": 41.4
+  },
+  "HF": {
+   "rc": 0,
+   "seconds": 39293.3
+  }
+ },
+ "session_hours": 10.97,
+ "last_step": {
+  "step": 9894,
+  "loss": 0.6578196361660957,
+  "bpb": 0.9233176870616101,
+  "lr": 1.0744299977508387e-05,
+  "grad_norm": 0.11863825470209122,
+  "elapsed_s": 39061.93,
+  "boundary_bce": 0.017543778085382655,
+  "embed_l2": 0.014040356036275625,
+  "mean_patch_bytes": 4.9,
+  "peak_mem_gb": 6.75
+ },
+ "events": [
+  {
+   "eval_step": 9499,
+   "val_loss": 0.5661357745528222,
+   "val_bpb": 0.8167612744171887
+  },
+  {
+   "event": "doc_eval",
+   "step": 9499,
+   "bpb": 0.8266466732743103,
+   "nats": 907937.5765533447,
+   "bytes": 1584567,
+   "docs": 500,
+   "bytes_per_chunk": 4.964384514406915
+  },
+  {
+   "event": "time_limit",
+   "step": 9895,
+   "max_hours": 10.85
+  },
+  {
+   "event": "final_eval",
+   "step": 9895,
+   "val_loss": 0.5625072032213211,
+   "val_bpb": 0.8115263525517203
+  },
+  {
+   "event": "final_doc_eval",
+   "step": 9895,
+   "bpb": 0.8206376292150525,
+   "nats": 901337.6142272949,
+   "bytes": 1584567,
+   "docs": 500,
+   "bytes_per_chunk": 4.963855761369083
+  },
+  {
+   "event": "done",
+   "steps": 9895,
+   "elapsed_s": 39222.1,
+   "s_per_step": 11.828
+  }
+ ]
+}

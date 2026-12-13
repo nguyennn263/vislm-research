@@ -1,0 +1,110 @@
+{
+ "versions": [
+  "2.10.0+cu130",
+  "5.20.2",
+  "2.3.2.post1",
+  "1.7.0",
+  "True"
+ ],
+ "commands": {
+  "pip_torch": {
+   "rc": 0,
+   "seconds": 91.0
+  },
+  "pip_transformers": {
+   "rc": 0,
+   "seconds": 1.7
+  },
+  "pip_fla": {
+   "rc": 0,
+   "seconds": 2.7
+  },
+  "pip_build_deps": {
+   "rc": 0,
+   "seconds": 1.5
+  },
+  "pip_mamba": {
+   "rc": 0,
+   "seconds": 60.8
+  },
+  "pytest": {
+   "rc": 1,
+   "seconds": 120.0,
+   "tail": [
+    "                    f\"{self.kernel.source}.\"",
+    "                )",
+    ">           if torch._C._dispatch_has_kernel_for_dispatch_key(self.qualname, \"Meta\"):",
+    "               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "E           RuntimeError: operator torchvision::nms does not exist",
+    "",
+    "/usr/local/lib/python3.13/dist-packages/torch/_library/fake_impl.py:50: RuntimeError",
+    "=========================== short test summary info ============================",
+    "FAILED ::test_logits_are_causal - RuntimeError: operator torchvision::nms doe...",
+    "FAILED ::test_batch_rows_are_independent - RuntimeError: operator torchvision...",
+    "FAILED ::test_gradients_reach_byte_modules_not_frozen_body - RuntimeError: op...",
+    "FAILED ::test_short_inputs[a] - RuntimeError: operator torchvision::nms does ...",
+    "FAILED ::test_short_inputs[ab] - RuntimeError: operator torchvision::nms does...",
+    "FAILED ::test_fixed_boundaries_replace_router_and_stay_causal - RuntimeError:...",
+    "6 failed, 9 passed in 114.05s (0:01:54)"
+   ]
+  },
+  "data": {
+   "rc": 0,
+   "seconds": 6.0
+  },
+  "byte_stream": {
+   "rc": 0,
+   "seconds": 3.8
+  },
+  "teacher_streams": {
+   "rc": 0,
+   "seconds": 53.4
+  },
+  "probe_Hws": {
+   "rc": 1,
+   "seconds": 12.2,
+   "tail": [
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/train_blt_qwen.py\", line 408, in <module>",
+    "    main()",
+    "    ~~~~^^",
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/train_blt_qwen.py\", line 223, in main",
+    "    model = (build_blt_qwen(cfg) if task == \"blt_qwen\" else build_hnet_qwen(cfg)).to(device)",
+    "                                                            ~~~~~~~~~~~~~~~^^^^^",
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/train_blt_qwen.py\", line 128, in build_hnet_qwen",
+    "    return HNetQwen.from_qwen_pretrained(HNetQwenConfig(**cfg.get(\"model\", {})), dtype=torch.float32)",
+    "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/backbones/models/hnet_qwen.py\", line 93, in from_qwen_pretrained",
+    "    from transformers import Qwen3_5ForCausalLM",
+    "  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/import_utils.py\", line 2688, in __getattr__",
+    "    raise ModuleNotFoundError(import_error_message) from e",
+    "ModuleNotFoundError: Could not import module 'Qwen3_5ForCausalLM'. Are this object's requirements defined correctly? Set the logging verbosity to DEBUG for the original import error.",
+    "bytes: 98,421,316 train / 994,155 val; device=cuda precision=fp16 profile=rtx_smoke"
+   ]
+  },
+  "probe_HF": {
+   "rc": 1,
+   "seconds": 12.3,
+   "tail": [
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/train_blt_qwen.py\", line 408, in <module>",
+    "    main()",
+    "    ~~~~^^",
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/train_blt_qwen.py\", line 223, in main",
+    "    model = (build_blt_qwen(cfg) if task == \"blt_qwen\" else build_hnet_qwen(cfg)).to(device)",
+    "                                                            ~~~~~~~~~~~~~~~^^^^^",
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/train_blt_qwen.py\", line 128, in build_hnet_qwen",
+    "    return HNetQwen.from_qwen_pretrained(HNetQwenConfig(**cfg.get(\"model\", {})), dtype=torch.float32)",
+    "           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "  File \"/kaggle/input/datasets/nguyennn263/vislm-research-code/vislm/backbones/models/hnet_qwen.py\", line 93, in from_qwen_pretrained",
+    "    from transformers import Qwen3_5ForCausalLM",
+    "  File \"/usr/local/lib/python3.13/dist-packages/transformers/utils/import_utils.py\", line 2688, in __getattr__",
+    "    raise ModuleNotFoundError(import_error_message) from e",
+    "ModuleNotFoundError: Could not import module 'Qwen3_5ForCausalLM'. Are this object's requirements defined correctly? Set the logging verbosity to DEBUG for the original import error.",
+    "bytes: 98,421,316 train / 994,155 val; device=cuda precision=fp16 profile=rtx_smoke"
+   ]
+  }
+ },
+ "runs": {
+  "probe_HF": {},
+  "probe_Hws": {}
+ }
+}

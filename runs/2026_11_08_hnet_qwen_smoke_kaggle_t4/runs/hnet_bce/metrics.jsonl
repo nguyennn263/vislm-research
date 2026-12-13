@@ -1,0 +1,1 @@
+{"event": "start", "task": "hnet_qwen", "params": 586147905, "trainable_params": 586147905, "precision": "fp16", "profile": "kaggle_smoke", "device": "cuda", "gpu": "Tesla T4", "gpu_mem_gb": 15.6, "n_gpus": 2, "torch": "2.11.0+cu130"}

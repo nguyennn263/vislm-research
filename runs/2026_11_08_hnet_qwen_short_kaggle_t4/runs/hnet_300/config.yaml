@@ -1,0 +1,42 @@
+task: hnet_qwen
+dataset: /kaggle/working/data/fineweb2_vi
+cache_dir: null
+run_dir: /kaggle/working/runs/hnet_300
+seed: 42
+resume_from: null
+model:
+  qwen_name_or_path: Qwen/Qwen3.5-0.8B-Base
+  n_layers_encoder: 4
+  n_layers_decoder: 4
+  layer: gdn
+hnet:
+  target_ratio: 6.0
+  ratio_loss_weight: 0.03
+  boundary_loss_weight: 0.0
+  boundary_tokenizer: Qwen/Qwen3.5-0.8B-Base
+  fixed_boundaries: null
+doc_eval:
+  n_docs: 20
+  max_bytes: 4096
+train:
+  precision: auto
+  seq_len: 1024
+  batch_size: 4
+  grad_accum: 1
+  lr: 0.0004
+  lr_global: 3.0e-05
+  freeze_global: false
+  grad_checkpointing: true
+  min_lr_ratio: 0.1
+  warmup_steps: 30
+  weight_decay: 0.1
+  grad_clip: 1.0
+  max_steps: 300
+  max_hours: 0
+  val_fraction: 0.01
+  eval_every: 100
+  eval_batches: 4
+  save_every: 0
+  log_every: 10
+  save_final: false
+profile: kaggle_smoke

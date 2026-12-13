@@ -1,0 +1,12 @@
+{
+ "bpb": 0.8284091163398509,
+ "nats": 909873.3350067139,
+ "bytes": 1584567,
+ "docs": 500,
+ "model": "Qwen/Qwen3.5-0.8B-Base",
+ "tokens": 322964,
+ "bytes_per_token": 4.906327020968281,
+ "dataset": "/kaggle/input/notebooks/nguyennn263/vislm-hnet-data/fw2_2gb_hub",
+ "val_fraction": 0.01,
+ "max_bytes": 4096
+}

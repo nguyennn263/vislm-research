@@ -1,0 +1,101 @@
+{
+ "versions": [
+  "2.10.0+cu130",
+  "5.20.2",
+  "2.3.2.post1",
+  "1.7.0"
+ ],
+ "commands": {
+  "pip_torch": {
+   "rc": 0,
+   "seconds": 67.7
+  },
+  "pip_rm_vision": {
+   "rc": 0,
+   "seconds": 0.9
+  },
+  "pip_transformers": {
+   "rc": 0,
+   "seconds": 1.9
+  },
+  "pip_fla": {
+   "rc": 0,
+   "seconds": 2.8
+  },
+  "pip_build_deps": {
+   "rc": 0,
+   "seconds": 1.7
+  },
+  "pip_mamba": {
+   "rc": 0,
+   "seconds": 40.2
+  },
+  "HF": {
+   "rc": 0,
+   "seconds": 3105.2
+  }
+ },
+ "session_hours": 0.91,
+ "last_step": {
+  "step": 9999,
+  "loss": 0.5695440620183945,
+  "bpb": 0.7990789249265122,
+  "lr": 1.0001250312594579e-07,
+  "grad_norm": 0.11854042112827301,
+  "elapsed_s": 2697.11,
+  "boundary_bce": 0.015393356268759817,
+  "embed_l2": 0.013569948205258697,
+  "mean_patch_bytes": 5.382,
+  "peak_mem_gb": 6.59
+ },
+ "events": [
+  {
+   "event": "start",
+   "task": "hnet_qwen",
+   "params": 859214400,
+   "trainable_params": 106821376,
+   "precision": "fp16",
+   "profile": "rtx24gb",
+   "device": "cuda",
+   "gpu": "Tesla T4",
+   "gpu_mem_gb": 15.6,
+   "n_gpus": 2,
+   "torch": "2.10.0+cu130"
+  },
+  {
+   "eval_step": 9999,
+   "val_loss": 0.5622355043888092,
+   "val_bpb": 0.8111343739934401
+  },
+  {
+   "event": "doc_eval",
+   "step": 9999,
+   "bpb": 0.820147865494532,
+   "nats": 900799.6880493164,
+   "bytes": 1584567,
+   "docs": 500,
+   "bytes_per_chunk": 4.962767506757158
+  },
+  {
+   "event": "final_eval",
+   "step": 10000,
+   "val_loss": 0.5622355043888092,
+   "val_bpb": 0.8111343739934401
+  },
+  {
+   "event": "final_doc_eval",
+   "step": 10000,
+   "bpb": 0.820147865494532,
+   "nats": 900799.6880493164,
+   "bytes": 1584567,
+   "docs": 500,
+   "bytes_per_chunk": 4.962767506757158
+  },
+  {
+   "event": "done",
+   "steps": 10000,
+   "elapsed_s": 3029.7,
+   "s_per_step": 28.854
+  }
+ ]
+}

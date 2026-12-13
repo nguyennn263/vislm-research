@@ -1,0 +1,37 @@
+task: hnet_qwen
+dataset: /kaggle/input/notebooks/giapht/vislm-hnet-data/fw2_2gb_hub
+cache_dir: null
+run_dir: /kaggle/working/runs/Hws
+seed: 42
+resume_from: /kaggle/input/datasets/giapht/vislm-hnet-ckpt-hws/Hws/checkpoints/latest.pt
+model:
+  qwen_name_or_path: Qwen/Qwen3.5-0.8B-Base
+  n_layers_encoder: 4
+  n_layers_decoder: 4
+  adapter_hidden: 8192
+hnet:
+  boundary_loss_weight: 1.0
+  embed_loss_weight: 0.02
+  fixed_boundaries: whitespace
+doc_eval:
+  n_docs: 500
+  max_bytes: 4096
+train:
+  precision: auto
+  seq_len: 4096
+  batch_size: 1
+  grad_accum: 16
+  lr: 0.0004
+  freeze_global: true
+  grad_checkpointing: true
+  schedule: wsd
+  weight_decay: 0.1
+  grad_clip: 1.0
+  max_steps: 10000
+  max_hours: 10.86
+  val_fraction: 0.01
+  eval_every: 500
+  eval_batches: 20
+  save_every: 500
+  log_every: 10
+profile: rtx24gb

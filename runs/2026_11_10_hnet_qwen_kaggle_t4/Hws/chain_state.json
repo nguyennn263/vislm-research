@@ -1,0 +1,47 @@
+{
+ "sessions": [
+  {
+   "acct": 2,
+   "owner": "nguyennn2501",
+   "state": "COMPLETE",
+   "pushed": "2026-11-11 01:28",
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/Hws/session_0",
+   "ended": "2026-11-11 09:39"
+  },
+  {
+   "acct": 5,
+   "owner": "nguyennguyen263",
+   "state": "COMPLETE",
+   "pushed": "2026-11-12 23:10",
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/Hws/session_1",
+   "ended": "2026-11-13 10:45"
+  },
+  {
+   "acct": 12,
+   "owner": "duongcubu",
+   "state": "COMPLETE",
+   "pushed": "2026-11-13 10:56",
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/Hws/session_2",
+   "ended": "2026-11-15 23:24"
+  },
+  {
+   "acct": 4,
+   "owner": "nguyennn251",
+   "state": "COMPLETE",
+   "pushed": "2026-11-15 23:26",
+   "from_step": 3892,
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/Hws/session_3",
+   "ended": "2026-11-16 18:05"
+  },
+  {
+   "acct": 8,
+   "owner": "giapht",
+   "state": "COMPLETE",
+   "pushed": "2026-11-16 18:07",
+   "from_step": 7666,
+   "output": "/Users/tcx/Documents/personal/viwix/vislm-research/runs/2026_11_10_hnet_qwen_kaggle_t4/Hws/session_4",
+   "ended": "2026-11-21 15:07"
+  }
+ ],
+ "skipped": []
+}

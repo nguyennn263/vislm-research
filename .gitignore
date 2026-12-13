@@ -237,3 +237,7 @@ __marimo__/
 # BLT-on-Qwen env (Python 3.11 + transformers 5.x), see requirements-blt-qwen.txt
 .venv-qwen/
 .DS_Store
+
+# Kaggle chain (experiments/hnet_qwen/kaggle/chain.py): checkpoints and upload/build scratch
+runs/**/checkpoints/
+runs/**/.work/

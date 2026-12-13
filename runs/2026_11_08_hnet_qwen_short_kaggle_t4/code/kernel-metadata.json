@@ -1,0 +1,16 @@
+{
+  "id": "nguyennn263/vislm-hnet-qwen-short",
+  "title": "vislm-hnet-qwen-short",
+  "code_file": "vislm-hnet-qwen-short.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "nguyennn263/vislm-research-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

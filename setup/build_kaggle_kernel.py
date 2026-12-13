@@ -14,7 +14,6 @@ import os
 import re
 
 OWNER = "nguyennn263"
-CODE_DATASET = f"{OWNER}/vislm-research-code"
 
 
 def to_cells(src: str):
@@ -37,6 +36,9 @@ def main():
     ap.add_argument("--slug", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--no-gpu", action="store_true")
+    ap.add_argument("--owner", default=OWNER, help="Kaggle account that pushes the kernel and owns the code dataset")
+    ap.add_argument("--dataset", action="append", default=[], help="extra dataset source, owner/slug (repeatable)")
+    ap.add_argument("--kernel-source", action="append", default=[], help="kernel whose output is mounted, owner/slug")
     args = ap.parse_args()
 
     with open(args.script, encoding="utf-8") as f:
@@ -49,10 +51,11 @@ def main():
     with open(os.path.join(args.out, nb_name), "w", encoding="utf-8") as f:
         json.dump(nb, f, ensure_ascii=False, indent=1)
     meta = {
-        "id": f"{OWNER}/{args.slug}", "title": args.slug, "code_file": nb_name,
+        "id": f"{args.owner}/{args.slug}", "title": args.slug, "code_file": nb_name,
         "language": "python", "kernel_type": "notebook", "is_private": True,
         "enable_gpu": not args.no_gpu, "enable_tpu": False, "enable_internet": True,
-        "dataset_sources": [CODE_DATASET], "competition_sources": [], "kernel_sources": [],
+        "dataset_sources": [f"{args.owner}/vislm-research-code", *args.dataset], "competition_sources": [],
+        "kernel_sources": args.kernel_source,
     }
     with open(os.path.join(args.out, "kernel-metadata.json"), "w") as f:
         json.dump(meta, f, indent=2)

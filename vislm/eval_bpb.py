@@ -3,7 +3,8 @@
 The same held-out documents (complete docs from the val tail of the byte stream, each cut
 to --max-bytes at a UTF-8 boundary) are scored by
   - a BPE LM (Qwen3.5-0.8B-Base as is): [<|endoftext|>] + tokens(text), every text token predicted;
-  - BLTQwen: [BOS] + bytes, every byte predicted (vislm/train_blt_qwen.py calls blt_doc_bpb).
+  - BLTQwen: [BOS] + bytes, every byte predicted (vislm/train_blt_qwen.py calls blt_doc_bpb);
+  - HNetQwen: the same, chunked by its own router (hnet_doc_bpb).
 bpb = total NLL in nats over the docs / total UTF-8 bytes / ln 2.
 
     python -m vislm.eval_bpb --dataset data/prepared/fw2_2gb --out runs/qwen_baseline.json
@@ -83,6 +84,26 @@ def blt_doc_bpb(model, patch_fn, docs: List[bytes], device: str, autocast_ctx) -
         n_patches += int((lengths > 0).sum())
     model.train(was_training)
     return summarize(nats, n_bytes, len(docs), bytes_per_patch=n_bytes / n_patches)
+
+
+@torch.no_grad()
+def hnet_doc_bpb(model, docs: List[bytes], device: str, autocast_ctx, mask_fn=None) -> dict:
+    """HNetQwen on [BOS] + bytes, every byte predicted; chunks come from its own router, or
+    from mask_fn(x) -> [1, L] boundary mask when the cut points are fixed."""
+    was_training = model.training
+    model.eval()
+    nats, n_bytes, n_chunks = 0.0, 0, 0
+    for b in docs:
+        ids = [BOS_ID] + [c + OFFSET for c in b]
+        t = torch.tensor([ids], device=device)
+        x, y = t[:, :-1], t[:, 1:]
+        with autocast_ctx():
+            out = model(x, boundary_mask=mask_fn(x) if mask_fn else None)
+        nats += F.cross_entropy(out.logits[0].float(), y[0], reduction="sum").item()
+        n_bytes += len(b)
+        n_chunks += int(out.route.boundary_mask.sum())
+    model.train(was_training)
+    return summarize(nats, n_bytes, len(docs), bytes_per_chunk=n_bytes / n_chunks)
 
 
 def main():

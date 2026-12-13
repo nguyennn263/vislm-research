@@ -1,0 +1,38 @@
+task: hnet_qwen
+dataset: /tmp/vislm/data/fineweb2_vi
+cache_dir: null
+run_dir: /kaggle/working/runs/probe_HF
+seed: 42
+resume_from: null
+model:
+  qwen_name_or_path: Qwen/Qwen3.5-0.8B-Base
+  n_layers_encoder: 4
+  n_layers_decoder: 4
+  adapter_hidden: 8192
+hnet:
+  boundary_loss_weight: 1.0
+  embed_loss_weight: 0.02
+  fixed_boundaries: null
+doc_eval:
+  n_docs: 20
+  max_bytes: 4096
+train:
+  precision: auto
+  seq_len: 4096
+  batch_size: 1
+  grad_accum: 16
+  lr: 0.0004
+  freeze_global: true
+  grad_checkpointing: true
+  schedule: wsd
+  weight_decay: 0.1
+  grad_clip: 1.0
+  max_steps: 12
+  max_hours: 0
+  val_fraction: 0.01
+  eval_every: 0
+  eval_batches: 4
+  save_every: 0
+  log_every: 1
+  save_final: false
+profile: rtx_smoke

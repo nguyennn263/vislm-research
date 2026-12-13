@@ -1,0 +1,85 @@
+{
+ "versions": [
+  "2.11.0+cu130",
+  "5.20.2",
+  "True"
+ ],
+ "commands": {
+  "pip_transformers": {
+   "rc": 0,
+   "seconds": 3.0
+  },
+  "pip_fla": {
+   "rc": 0,
+   "seconds": 2.4
+  },
+  "fla_check": {
+   "rc": 0,
+   "seconds": 260.0
+  },
+  "data": {
+   "rc": 0,
+   "seconds": 6.9
+  },
+  "hnet_bce": {
+   "rc": 0,
+   "seconds": 446.5
+  },
+  "hnet_300": {
+   "rc": 0,
+   "seconds": 817.7
+  }
+ },
+ "runs": {
+  "hnet_300": {
+   "task": "hnet_qwen",
+   "params": 586147905,
+   "trainable_params": 586147905,
+   "precision": "fp16",
+   "profile": "kaggle_smoke",
+   "device": "cuda",
+   "gpu": "Tesla T4",
+   "gpu_mem_gb": 15.6,
+   "n_gpus": 2,
+   "torch": "2.11.0+cu130",
+   "step": 300,
+   "val_loss": 1.433151662349701,
+   "val_bpb": 2.0676007961136875,
+   "steps": 300,
+   "elapsed_s": 796.3,
+   "s_per_step": 2.654,
+   "first_bpb": 8.3,
+   "last_bpb": 1.769,
+   "n_steps": 300,
+   "peak_mem_gb": 11.92,
+   "mean_chunk_bytes": 5.265,
+   "last_ratio_loss": 1.0351518392562866,
+   "last_boundary_bce": null
+  },
+  "hnet_bce": {
+   "task": "hnet_qwen",
+   "params": 586147905,
+   "trainable_params": 586147905,
+   "precision": "fp16",
+   "profile": "kaggle_smoke",
+   "device": "cuda",
+   "gpu": "Tesla T4",
+   "gpu_mem_gb": 15.6,
+   "n_gpus": 2,
+   "torch": "2.11.0+cu130",
+   "step": 30,
+   "val_loss": 2.3437594175338745,
+   "val_bpb": 3.381330088712926,
+   "steps": 30,
+   "elapsed_s": 385.7,
+   "s_per_step": 12.855,
+   "first_bpb": 8.3,
+   "last_bpb": 3.15,
+   "n_steps": 30,
+   "peak_mem_gb": 11.92,
+   "mean_chunk_bytes": 4.824,
+   "last_ratio_loss": 1.0628913640975952,
+   "last_boundary_bce": 0.4022536277770996
+  }
+ }
+}

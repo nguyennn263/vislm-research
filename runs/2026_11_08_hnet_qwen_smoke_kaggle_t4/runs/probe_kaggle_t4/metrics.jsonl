@@ -1,0 +1,14 @@
+{"event": "start", "task": "hnet_qwen", "params": 586147905, "trainable_params": 88034561, "precision": "fp16", "profile": "kaggle_t4", "device": "cuda", "gpu": "Tesla T4", "gpu_mem_gb": 15.6, "n_gpus": 2, "torch": "2.11.0+cu130"}
+{"step": 0, "loss": 5.79012393951416, "bpb": 8.27781804446405, "lr": 0.0002, "grad_norm": NaN, "elapsed_s": 30.29, "ratio_loss": 1.7459267377853394, "mean_patch_bytes": 2.09, "peak_mem_gb": 9.86}
+{"step": 1, "loss": 5.789852142333984, "bpb": 8.277669451453704, "lr": 0.0004, "grad_norm": NaN, "elapsed_s": 36.7, "ratio_loss": 1.7402976751327515, "mean_patch_bytes": 2.092, "peak_mem_gb": 10.57}
+{"step": 2, "loss": 5.774106502532959, "bpb": 8.255036534600158, "lr": 0.0004, "grad_norm": NaN, "elapsed_s": 43.09, "ratio_loss": 1.738381266593933, "mean_patch_bytes": 2.105, "peak_mem_gb": 10.57}
+{"step": 3, "loss": 5.796469211578369, "bpb": 8.286376589101588, "lr": 0.00038629831585203163, "grad_norm": NaN, "elapsed_s": 49.59, "ratio_loss": 1.7596828937530518, "mean_patch_bytes": 2.062, "peak_mem_gb": 10.57}
+{"step": 4, "loss": 5.7999043464660645, "bpb": 8.290798607020571, "lr": 0.00034727922061357855, "grad_norm": NaN, "elapsed_s": 56.27, "ratio_loss": 1.7720235586166382, "mean_patch_bytes": 2.04, "peak_mem_gb": 10.58}
+{"step": 5, "loss": 5.761727333068848, "bpb": 8.238069414196637, "lr": 0.00028888301782571614, "grad_norm": NaN, "elapsed_s": 62.67, "ratio_loss": 1.717751145362854, "mean_patch_bytes": 2.137, "peak_mem_gb": 10.58}
+{"step": 6, "loss": 5.7483649253845215, "bpb": 8.218164830116379, "lr": 0.00022000000000000003, "grad_norm": NaN, "elapsed_s": 69.09, "ratio_loss": 1.7322357892990112, "mean_patch_bytes": 2.102, "peak_mem_gb": 10.58}
+{"step": 7, "loss": 5.781453609466553, "bpb": 8.266804275502796, "lr": 0.00015111698217428385, "grad_norm": NaN, "elapsed_s": 75.42, "ratio_loss": 1.7113898992538452, "mean_patch_bytes": 2.154, "peak_mem_gb": 10.58}
+{"step": 8, "loss": 5.795822620391846, "bpb": 8.284924367597702, "lr": 9.272077938642147e-05, "grad_norm": 6.907716274261475, "elapsed_s": 81.98, "ratio_loss": 1.771693229675293, "mean_patch_bytes": 2.046, "peak_mem_gb": 10.58}
+{"step": 9, "loss": 5.629121780395508, "bpb": 8.056207391937665, "lr": 5.370168414796839e-05, "grad_norm": 7.174406051635742, "elapsed_s": 87.57, "ratio_loss": 1.4994829893112183, "mean_patch_bytes": 2.644, "peak_mem_gb": 10.58}
+{"event": "final_eval", "step": 10, "val_loss": 5.500484228134155, "val_bpb": 7.935521318417104}
+{"event": "final_doc_eval", "step": 10, "bpb": 7.934936874737731, "nats": 286097.61572265625, "bytes": 52017, "docs": 20, "bytes_per_chunk": 2.7752761030784825}
+{"event": "done", "steps": 10, "elapsed_s": 105.7, "s_per_step": 10.575}
