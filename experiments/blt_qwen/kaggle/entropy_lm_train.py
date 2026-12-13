@@ -33,7 +33,10 @@ def run(cmd, timeout_h):
     return rc
 
 
-subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE_DIR}/requirements-blt-qwen.txt"], check=True)
+# pinned stack from uv.lock, exported by setup/sync_kaggle_code_dataset.sh
+subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE_DIR}/requirements-kaggle.txt",
+                "--extra-index-url", "https://download.pytorch.org/whl/cu130"], check=True)
+subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchvision", "torchaudio"], check=True)
 # 20000 steps x 32k bytes = 0.66GB seen; 1.2GB keeps it under one epoch, 1% held out for val
 run([sys.executable, f"{CODE_DIR}/setup/download_prepare_data.py", "--target-gb", "1.2", "--out-dir", DATA], 0.5)
 
@@ -46,5 +49,6 @@ run(args, 11.5)
 
 # %%
 import shutil
+
 shutil.rmtree(f"{W}/data", ignore_errors=True)  # keep only runs/ in the output
 print(open(f"{RUN}/metrics.jsonl").read()[-3000:])

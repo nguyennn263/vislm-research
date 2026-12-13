@@ -18,8 +18,7 @@ GradScaler (T4), fp32 (CPU).
 ## Thứ tự chạy
 
 ```bash
-# 0. env (Python >= 3.10, transformers >= 5.20.1); trên GPU cài thêm flash-linear-attention
-uv venv .venv-qwen --python 3.11 && uv pip install --python .venv-qwen/bin/python -r requirements-blt-qwen.txt
+# 0. env: xem README gốc (uv sync --extra kernels)
 python setup/download_prepare_data.py --target-gb 5 --out-dir data/prepared/fineweb2_vi
 
 # 1. entropy model tiếng Việt
@@ -38,13 +37,13 @@ python -m vislm.train_blt_qwen <config> profile=... resume_from=<run_dir>/checkp
 Notebook được viết thành file `.py` kiểu py-percent trong `kaggle/`, rồi build ra `.ipynb`:
 
 ```bash
-PATH=$PWD/.venv-qwen/bin:$PATH bash setup/sync_kaggle_code_dataset.sh     # đẩy code lên dataset
+bash setup/sync_kaggle_code_dataset.sh                                     # đẩy code + uv.lock export lên dataset
 python setup/build_kaggle_kernel.py experiments/blt_qwen/kaggle/blt_qwen_smoke.py \
     --slug vislm-blt-qwen-smoke --out /tmp/k
 kaggle kernels push -p /tmp/k --accelerator NvidiaTeslaT4                    # P100 đã bị Kaggle bỏ
 kaggle kernels output nguyennn263/vislm-blt-qwen-smoke -p runs/<tên-run>
 ```
 
-Cần Kaggle CLI >= 2.x (có cờ `--accelerator`; đã cài sẵn trong `.venv-qwen`). Thư mục
+Cần Kaggle CLI >= 2.x (có cờ `--accelerator`), cài bằng `uv tool install kaggle`. Thư mục
 `/kaggle/working` giới hạn 20GB, mà một checkpoint BLT-Qwen train cả thân Qwen nặng khoảng
 6GB. Vì vậy các run thử đặt `train.save_final=false`.

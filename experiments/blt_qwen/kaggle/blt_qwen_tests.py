@@ -14,8 +14,10 @@ _candidates += glob.glob("/kaggle/input/**/vislm-research-code", recursive=True)
 CODE_DIR = next(p for p in _candidates if os.path.isdir(os.path.join(p, "vislm")))
 env = {**os.environ, "PYTHONPATH": CODE_DIR, "PYTHONDONTWRITEBYTECODE": "1", "VISLM_RUN_OVERFIT": "1"}
 for cmd in (
-    [sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE_DIR}/requirements-blt-qwen.txt"],
-    [sys.executable, "-m", "pip", "install", "-q", "--no-deps", "flash-linear-attention", "fla-core", "einops"],
+    # pinned stack from uv.lock, exported by setup/sync_kaggle_code_dataset.sh
+    [sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE_DIR}/requirements-kaggle.txt",
+     "--extra-index-url", "https://download.pytorch.org/whl/cu130"],
+    [sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchvision", "torchaudio"],
 ):
     subprocess.run(cmd, check=True)
 r = subprocess.run([sys.executable, "-m", "pytest", f"{CODE_DIR}/tests/test_blt_qwen.py", "-v", "-p", "no:cacheprovider",

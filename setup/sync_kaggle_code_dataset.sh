@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Repackage vislm/, experiments/{pillar1_patch_encoder/configs,blt_qwen,hnet_qwen}/, setup/, tests/ into the Kaggle
+# Repackage vislm/, experiments/{blt_qwen,hnet_qwen}/, setup/, tests/ and the uv.lock export into the Kaggle
 # Dataset that Kaggle training kernels mount (see phases/phase-2-small-train.md). Run
 # this after any change to vislm/ before pushing a Kaggle training kernel.
 # Another account: KAGGLE_CONFIG_DIR=<dir with its kaggle.json> KAGGLE_OWNER=<its username>.
@@ -11,9 +11,10 @@ EXPORT_DIR="$(mktemp -d)"
 trap 'rm -rf "$EXPORT_DIR"' EXIT
 
 cp -R vislm "$EXPORT_DIR/"
-cp -R experiments/pillar1_patch_encoder/configs "$EXPORT_DIR/pillar1_configs"
 cp -R setup "$EXPORT_DIR/"
-cp requirements.txt requirements-train.txt requirements-blt-qwen.txt "$EXPORT_DIR/"
+# Kernels pip-install this export of uv.lock, so Kaggle runs the same pinned stack as `uv sync --extra kernels`
+cp pyproject.toml uv.lock "$EXPORT_DIR/"
+uv export --frozen --extra kernels --no-dev --no-emit-project --no-hashes --quiet -o "$EXPORT_DIR/requirements-kaggle.txt"
 # BLT-/H-Net-on-Qwen testbeds: configs at their repo-relative path + tests (run in the smoke kernels)
 mkdir -p "$EXPORT_DIR/experiments"
 cp -R experiments/blt_qwen experiments/hnet_qwen "$EXPORT_DIR/experiments/"

@@ -59,9 +59,11 @@ def train(name, config, *overrides):
     return sh(name, [sys.executable, "-m", "vislm.train_blt_qwen", f"{CFG}/{config}", *overrides])
 
 # %%
-sh("pip_transformers", [sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE_DIR}/requirements-blt-qwen.txt"])
-# Gated DeltaNet kernels (pure Triton). --no-deps so pip never swaps Kaggle's CUDA torch.
-sh("pip_fla", [sys.executable, "-m", "pip", "install", "-q", "--no-deps", "flash-linear-attention", "fla-core", "einops"])
+# The pinned stack from uv.lock (torch 2.10+cu130, transformers, fla, mamba-ssm/causal-conv1d wheels),
+# exported to requirements-kaggle.txt by setup/sync_kaggle_code_dataset.sh.
+sh("pip_lock", [sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE_DIR}/requirements-kaggle.txt",
+                 "--extra-index-url", "https://download.pytorch.org/whl/cu130"])
+sh("pip_rm_vision", [sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchvision", "torchaudio"])
 
 # tests/ is imported by path: Kaggle's image has an unrelated `tests` package on sys.path.
 FLA_CHECK = f"""

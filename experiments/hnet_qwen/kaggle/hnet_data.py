@@ -31,7 +31,10 @@ def sh(cmd):
     print(f"===== done in {time.time() - t0:.0f}s", flush=True)
 
 
-sh([sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE_DIR}/requirements-blt-qwen.txt"])
+# pinned stack from uv.lock, exported by setup/sync_kaggle_code_dataset.sh
+sh([sys.executable, "-m", "pip", "install", "-q", "-r", f"{CODE_DIR}/requirements-kaggle.txt",
+    "--extra-index-url", "https://download.pytorch.org/whl/cu130"])
+sh([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchvision", "torchaudio"])
 sh([sys.executable, f"{CODE_DIR}/setup/download_prepare_data.py", "--target-gb", "2", "--out-dir", DATA])
 sh([sys.executable, "-c", (
     "from vislm.byte_data import load_byte_stream, load_teacher_streams; "

@@ -13,7 +13,7 @@ import json
 import os
 import re
 
-OWNER = "nguyennn263"
+OWNER = os.environ.get("KAGGLE_OWNER", "nguyennn263")
 
 
 def to_cells(src: str):

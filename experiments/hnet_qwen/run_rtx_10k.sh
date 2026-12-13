@@ -5,7 +5,8 @@
 #   bash experiments/hnet_qwen/run_rtx_10k.sh Bws HF     # a subset, in this order
 # A failed arm is logged and the next one starts. Re-running skips arms whose run_dir has a
 # "done" event; an interrupted arm resumes from its latest.pt.
-source $HOME/Desktop/ssd1/viwixtech/Quoc/env.sh
+# Environment: VISLM_ENV_SH if set (e.g. a per-machine env.sh), else the repo's uv venv (`uv sync --extra kernels`).
+if [ -n "${VISLM_ENV_SH:-}" ]; then source "$VISLM_ENV_SH"; else source .venv/bin/activate; fi
 D=data/prepared/fw2_2gb
 BLT="experiments/blt_qwen/configs/blt_qwen35_08b.yaml profile=rtx24gb dataset=$D train.max_steps=10000 train.warmup_steps=500 train.eval_every=500 train.save_every=500 train.log_every=10"
 HNET="experiments/hnet_qwen/configs/hnet_qwen35_08b.yaml profile=rtx24gb dataset=$D"

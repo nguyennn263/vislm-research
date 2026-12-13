@@ -62,22 +62,16 @@ def sh(name, cmd, env=None, timeout_min=30, log=None):
     return rc
 
 # %%
-# mamba_ssm / causal_conv1d publish prebuilt CUDA wheels up to torch 2.10 (cu13); their setup.py
-# downloads the matching one. Pin torch 2.10 instead of compiling for the image's torch.
 import torch  # noqa: E402
 
 print("image torch", torch.__version__, torch.version.cuda)
 PIP = [sys.executable, "-m", "pip", "install", "-q"]
-if not torch.__version__.startswith("2.10."):
-    sh("pip_torch", PIP + ["torch==2.10.*", "--index-url", "https://download.pytorch.org/whl/cu130"], timeout_min=20)
-    # the image's torchvision/torchaudio are built for its torch; transformers imports torchvision if present
-    sh("pip_rm_vision", [sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchvision", "torchaudio"])
-sh("pip_transformers", PIP + ["-r", f"{CODE_DIR}/requirements-blt-qwen.txt"])
-# Gated DeltaNet kernels (pure Triton). --no-deps so pip never swaps the CUDA torch.
-sh("pip_fla", PIP + ["--no-deps", "flash-linear-attention", "fla-core", "einops"])
-sh("pip_build_deps", PIP + ["ninja", "packaging", "wheel", "setuptools"])
-sh("pip_mamba", PIP + ["--no-build-isolation", "--no-deps", "causal-conv1d==1.7.0", "mamba-ssm==2.3.2.post1"],
-   timeout_min=60)
+# The pinned stack from uv.lock (torch 2.10+cu130, transformers, fla, mamba-ssm/causal-conv1d wheels),
+# exported to requirements-kaggle.txt by setup/sync_kaggle_code_dataset.sh.
+sh("pip_lock", PIP + ["-r", f"{CODE_DIR}/requirements-kaggle.txt",
+                     "--extra-index-url", "https://download.pytorch.org/whl/cu130"], timeout_min=30)
+# the image's torchvision/torchaudio are built for its own torch; transformers imports torchvision if present
+sh("pip_rm_vision", [sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchvision", "torchaudio"])
 VERSIONS = subprocess.run([sys.executable, "-c", (
     "import torch, transformers, mamba_ssm, causal_conv1d, importlib.util as u; "
     "print(torch.__version__, transformers.__version__, mamba_ssm.__version__, causal_conv1d.__version__, "
